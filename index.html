@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Eczane için reçete ve randevu kuyruğu takip paneli.">
+    <title>Eczane Kuyruk Paneli</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <div class="app">
+
+        <header class="topbar">
+            <div class="brand">
+                <span class="logo" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+                         stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>
+                    </svg>
+                </span>
+                <div>
+                    <h1>Eczane Kuyruk Paneli</h1>
+                    <p class="subtitle">Reçete ve randevu takibi</p>
+                </div>
+            </div>
+            <button id="btnTema" class="icon-btn" type="button"
+                    aria-label="Temayı değiştir" title="Temayı değiştir">☾</button>
+        </header>
+
+        <section class="stats" aria-label="Özet">
+            <div class="stat">
+                <span class="stat-label">Toplam</span>
+                <strong id="statToplam" class="stat-value">0</strong>
+            </div>
+            <div class="stat stat-wait">
+                <span class="stat-label">Bekleyen</span>
+                <strong id="statBekleyen" class="stat-value">0</strong>
+            </div>
+            <div class="stat stat-done">
+                <span class="stat-label">Teslim edilen</span>
+                <strong id="statTeslim" class="stat-value">0</strong>
+            </div>
+        </section>
+
+        <main class="layout">
+
+            <section class="card form-card">
+                <h2 id="formBaslik">Yeni Kayıt</h2>
+
+                <form id="kayitForm" novalidate autocomplete="off">
+                    <div class="field">
+                        <label for="adSoyad">Ad Soyad</label>
+                        <input type="text" name="adSoyad" id="adSoyad" placeholder="Salih Sağ" maxlength="40" required>
+                        <small class="hint">Yalnızca harf ve boşluk</small>
+                    </div>
+
+                    <div class="field">
+                        <label for="receteNo">Reçete No</label>
+                        <input type="text" name="receteNo" id="receteNo" placeholder="15486370"
+                               inputmode="numeric" required>
+                        <small class="hint">Tam 8 rakam</small>
+                    </div>
+
+                    <div class="field">
+                        <label for="ilac">İlaç</label>
+                        <select name="ilac" id="ilac" required>
+                            <optgroup label="Ağrı Kesici">
+                                <option value="Parasetamol 500 mg">Parasetamol 500 mg</option>
+                                <option value="İbuprofen 400 mg">İbuprofen 400 mg</option>
+                                <option value="Naproksen 550 mg">Naproksen 550 mg</option>
+                                <option value="Diklofenak 50 mg">Diklofenak 50 mg</option>
+                            </optgroup>
+                            <optgroup label="Antibiyotik">
+                                <option value="Amoksisilin 1000 mg">Amoksisilin 1000 mg</option>
+                                <option value="Amoksisilin-Klavulanik Asit 1000 mg">Amoksisilin-Klavulanik Asit 1000 mg</option>
+                                <option value="Azitromisin 500 mg">Azitromisin 500 mg</option>
+                                <option value="Sefuroksim 500 mg">Sefuroksim 500 mg</option>
+                            </optgroup>
+                            <optgroup label="Vitamin">
+                                <option value="D3 Vitamini 1000 IU">D3 Vitamini 1000 IU</option>
+                                <option value="B12 Vitamini 1000 mcg">B12 Vitamini 1000 mcg</option>
+                                <option value="C Vitamini 1000 mg">C Vitamini 1000 mg</option>
+                                <option value="Multivitamin">Multivitamin</option>
+                            </optgroup>
+                            <optgroup label="Diğer">
+                                <option value="Omeprazol 20 mg">Omeprazol 20 mg</option>
+                                <option value="Setirizin 10 mg">Setirizin 10 mg</option>
+                                <option value="Loratadin 10 mg">Loratadin 10 mg</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="saat">Saat</label>
+                        <div class="input-row">
+                            <input type="text" name="saat" id="saat" placeholder="09:30"
+                                   inputmode="numeric" maxlength="5" required>
+                            <button type="button" id="btnSimdi" class="btn btn-ghost">Şimdi</button>
+                        </div>
+                        <small class="hint">24 saat biçimi: SS:DD</small>
+                    </div>
+
+                    <div class="actions">
+                        <button type="submit" id="btnEkle" class="btn btn-primary">Ekle</button>
+                        <button type="button" id="btnVazgec" class="btn btn-ghost" hidden>Vazgeç</button>
+                        <button type="button" id="btnTemizle" class="btn btn-danger-ghost">Kuyruğu Temizle</button>
+                    </div>
+                </form>
+
+                <p id="msg" class="msg" role="status" aria-live="polite"></p>
+            </section>
+
+            <section class="card list-card">
+                <div class="list-head">
+                    <h2>Randevu Listesi</h2>
+                    <span id="sayac" class="count">0 kayıt</span>
+                </div>
+
+                <div class="toolbar">
+                    <input type="search" id="arama" placeholder="Ad veya reçete no ara…"
+                           aria-label="Ad veya reçete numarasına göre ara">
+                    <select id="filtre" aria-label="Kategoriye göre filtrele">
+                        <option value="">Tüm kategoriler</option>
+                        <option value="Ağrı Kesici">Ağrı Kesici</option>
+                        <option value="Antibiyotik">Antibiyotik</option>
+                        <option value="Vitamin">Vitamin</option>
+                        <option value="Diğer">Diğer</option>
+                    </select>
+                </div>
+
+                <ul id="list" class="list"></ul>
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            Kayıtlar yalnızca bu tarayıcıda saklanır.
+        </footer>
+    </div>
+
+    <!-- Yalnızca yazdırırken görünür -->
+    <section id="receteSayfa" class="recete-print" aria-hidden="true"></section>
+</body>
+</html>

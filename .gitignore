@@ -1,0 +1,22 @@
+# İşletim sistemi dosyaları
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editör ve IDE klasörleri
+.vscode/
+.idea/
+*.swp
+
+# Bağımlılıklar ve derleme çıktıları
+node_modules/
+dist/
+build/
+
+# Ortam ve gizli bilgiler
+.env
+.env.*
+
+# Geçici dosyalar
+*.log
+*.tmp
