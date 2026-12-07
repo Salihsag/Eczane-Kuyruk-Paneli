@@ -38,4 +38,4 @@ Dosyaları indirip `index.html` dosyasını tarayıcıda açmak yeterli.
 
 ## Not
 
-Bu proje bir web programlama dersi ödevi olarak başladı ve sonradan arayüzü ve özellikleri geliştirildi. Kayıtlar yalnızca kullanıcının tarayıcısında (`localStorage`) tutulur, bir sunucuya gönderilmez.
+Bu proje bir web programlama dersi ödevi olarak yapılmıştır. Kayıtlar yalnızca kullanıcının tarayıcısında (`localStorage`) tutulur, bir sunucuya gönderilmez.
